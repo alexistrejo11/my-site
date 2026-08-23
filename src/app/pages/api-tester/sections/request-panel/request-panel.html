@@ -2,40 +2,63 @@
   class="flex h-full min-h-0 min-w-0 w-full flex-col border-r border-outline-variant/20 bg-surface"
 >
   <div class="flex flex-col gap-3 border-b border-outline-variant/10 bg-surface-container-low p-3">
-    <div class="flex gap-1 overflow-x-auto no-scrollbar border-b border-outline-variant/10 pb-2">
-      @for (tab of openTabs(); track tab.id) {
-        <button
-          type="button"
-          (click)="activateTab(tab.id)"
-          class="group flex items-center gap-2 px-3 py-1 rounded-t font-code-sm text-code-sm whitespace-nowrap transition-colors"
-          [class.bg-surface-variant]="store.activeRequestId() === tab.id"
-          [class.text-primary]="store.activeRequestId() === tab.id"
-          [class.border-b-2]="store.activeRequestId() === tab.id"
-          [class.border-primary]="store.activeRequestId() === tab.id"
-          [class.text-on-surface-variant]="store.activeRequestId() !== tab.id"
-          [class.hover:bg-surface-variant/50]="store.activeRequestId() !== tab.id"
-        >
-          <span class="font-bold text-[10px] {{ badgeFor(tab.request).colorClass }}">{{
-            badgeFor(tab.request).label
-          }}</span>
-          {{ labelFor(tab) }}
-          <span
-            class="material-symbols-outlined text-xs ml-1 hover:text-error opacity-60 group-hover:opacity-100"
-            data-icon="close"
-            (click)="closeTab($event, tab.id)"
-            >close</span
-          >
-        </button>
-      }
+    <div class="flex items-center gap-1 border-b border-outline-variant/10 pb-2">
       <button
         type="button"
-        class="px-2 py-1 text-on-surface-variant hover:text-primary transition-colors"
-        aria-label="New request"
-        title="New request"
-        (click)="store.openNewRequestEditor()"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border p-2 transition-colors"
+        [class.text-primary]="explorerOpen()"
+        [class.bg-white/5]="explorerOpen()"
+        [class.border-white/10]="explorerOpen()"
+        [class.text-on-surface-variant]="!explorerOpen()"
+        [class.border-transparent]="!explorerOpen()"
+        [class.hover:bg-white/5]="!explorerOpen()"
+        [class.hover:text-on-surface]="!explorerOpen()"
+        (click)="explorerToggle.emit()"
+        [attr.aria-label]="explorerOpen() ? 'Hide collection explorer' : 'Show collection explorer'"
+        [title]="explorerOpen() ? 'Hide explorer' : 'Show explorer'"
       >
-        <span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        <span class="material-symbols-outlined text-[20px]">
+          {{ explorerOpen() ? 'left_panel_close' : 'left_panel_open' }}
+        </span>
+        @if (!explorerOpen()) {
+          <span class="font-label-md text-label-md">Explorer</span>
+        }
       </button>
+      <div class="flex min-w-0 flex-1 gap-1 overflow-x-auto no-scrollbar">
+        @for (tab of openTabs(); track tab.id) {
+          <button
+            type="button"
+            (click)="activateTab(tab.id)"
+            class="group flex items-center gap-2 px-3 py-1 rounded-t font-code-sm text-code-sm whitespace-nowrap transition-colors"
+            [class.bg-surface-variant]="store.activeRequestId() === tab.id"
+            [class.text-primary]="store.activeRequestId() === tab.id"
+            [class.border-b-2]="store.activeRequestId() === tab.id"
+            [class.border-primary]="store.activeRequestId() === tab.id"
+            [class.text-on-surface-variant]="store.activeRequestId() !== tab.id"
+            [class.hover:bg-surface-variant/50]="store.activeRequestId() !== tab.id"
+          >
+            <span class="font-bold text-[10px] {{ badgeFor(tab.request).colorClass }}">{{
+              badgeFor(tab.request).label
+            }}</span>
+            {{ labelFor(tab) }}
+            <span
+              class="material-symbols-outlined text-xs ml-1 hover:text-error opacity-60 group-hover:opacity-100"
+              data-icon="close"
+              (click)="closeTab($event, tab.id)"
+              >close</span
+            >
+          </button>
+        }
+        <button
+          type="button"
+          class="px-2 py-1 text-on-surface-variant hover:text-primary transition-colors"
+          aria-label="New request"
+          title="New request"
+          (click)="store.openNewRequestEditor()"
+        >
+          <span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        </button>
+      </div>
     </div>
 
     <div class="flex gap-2">

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, OnDestroy, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, OnDestroy, output, signal } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 import { ApiTesterStore } from '../../api-tester.store';
 import { GraphQLRequestExecutor } from '../../graphql-request-executor.service';
@@ -44,6 +44,8 @@ interface RequestPanelTab {
   `,
 })
 export class RequestPanel implements OnDestroy {
+  readonly explorerOpen = input(true);
+  readonly explorerToggle = output<void>();
   readonly store = inject(ApiTesterStore);
   private readonly graphQLExecutor = inject(GraphQLRequestExecutor);
   private readonly httpExecutor = inject(HttpRequestExecutor);

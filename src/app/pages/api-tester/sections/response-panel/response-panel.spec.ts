@@ -42,10 +42,42 @@ describe('ResponsePanel', () => {
     });
     fixture.detectChanges();
 
-    expect(component.bodyFormat()).toBe('JSON');
+    expect(component.selectedBodyView()).toBe('JSON');
+    expect(component.bodyLanguage()).toBe('json');
     expect(component.formattedBody()).toContain('"user": {');
+    expect(fixture.nativeElement.querySelector('app-code-snippet')).toBeTruthy();
     expect(fixture.nativeElement.textContent).toContain('200');
     expect(fixture.nativeElement.textContent).toContain('124 ms');
+  });
+
+  it('defaults the body view from the content type and allows switching', () => {
+    store.openRequest('sandbox-users-get');
+    store.completeExecution('sandbox-users-get', {
+      protocol: 'HTTP',
+      requestUrl: 'https://example.com/page',
+      status: 200,
+      statusText: 'OK',
+      ok: true,
+      headers: [{ key: 'content-type', value: 'text/html' }],
+      body: '<div><span>hi</span></div>',
+      contentType: 'text/html',
+      durationMs: 40,
+      sizeBytes: 28,
+    });
+    fixture.detectChanges();
+
+    expect(component.selectedBodyView()).toBe('HTML');
+    expect(component.bodyLanguage()).toBe('html');
+    expect(component.formattedBody()).toBe(
+      ['<div>', '  <span>', '    hi', '  </span>', '</div>'].join('\n'),
+    );
+
+    component.selectBodyView('RAW');
+    fixture.detectChanges();
+
+    expect(component.selectedBodyView()).toBe('RAW');
+    expect(component.bodyLanguage()).toBe('plaintext');
+    expect(component.formattedBody()).toBe('<div><span>hi</span></div>');
   });
 
   it('renders network errors with a CORS hint', () => {
@@ -54,7 +86,7 @@ describe('ResponsePanel', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Failed to fetch');
-    expect(fixture.nativeElement.textContent).toContain('CORS');
+    expect(fixture.nativeElement.textContent).toContain('sandbox-api');
   });
 
   it('renders GraphQL errors separately from the response body', () => {

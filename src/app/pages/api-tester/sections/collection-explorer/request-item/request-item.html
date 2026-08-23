@@ -1,8 +1,6 @@
 <div
-  class="group flex w-full items-center rounded transition-colors"
+  class="group relative flex w-full items-center rounded transition-colors"
   [class.bg-primary/10]="selected()"
-  [class.border-l-2]="selected()"
-  [class.border-primary]="selected()"
   [class.text-primary]="selected()"
   [class.text-on-surface-variant]="!selected()"
   [class.hover:bg-surface-variant/30]="!selected()"
@@ -19,7 +17,9 @@
     <span class="truncate font-code-sm text-code-sm">{{ label() }}</span>
   </button>
   @if (manageable()) {
-    <div class="mr-1 hidden shrink-0 items-center group-hover:flex">
+    <div
+      class="pointer-events-none absolute top-1/2 right-1 flex -translate-y-1/2 items-center rounded bg-surface-container-lowest/90 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100"
+    >
       <button
         type="button"
         class="rounded p-1 text-on-surface-variant hover:bg-surface-variant hover:text-primary"

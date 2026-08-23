@@ -1,4 +1,4 @@
-# CI/CD for the Angular SPA portfolio (static nginx image behind Cloudflare TLS).
+# CI/CD for the Angular SPA portfolio (static Node image behind Cloudflare TLS).
 #
 # Flow:
 #   1) ci      — install + production build (PRs and main). Catches broken builds early.

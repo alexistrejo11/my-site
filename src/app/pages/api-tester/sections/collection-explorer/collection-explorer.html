@@ -58,7 +58,7 @@
 
 <ng-template #folderNode let-node let-depth="depth" let-expanded="expanded" let-toggle="toggle">
   <div
-    class="group flex w-full items-center rounded text-on-surface transition-colors hover:bg-surface-variant/30"
+    class="group relative flex w-full items-center rounded text-on-surface transition-colors hover:bg-surface-variant/30"
     [style.padding-left.px]="8 + depth * 12"
   >
     <button
@@ -74,7 +74,9 @@
       <span class="truncate font-code-sm text-code-sm">{{ node.name }}</span>
     </button>
     @if (canCreate(node.id) || canRename(node.id) || canExport(node.id) || isSandbox(node.id)) {
-      <div class="mr-1 hidden shrink-0 items-center group-hover:flex">
+      <div
+        class="pointer-events-none absolute top-1/2 right-1 flex -translate-y-1/2 items-center rounded bg-surface-container-lowest/90 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100"
+      >
         @if (canCreate(node.id)) {
           <button
             type="button"

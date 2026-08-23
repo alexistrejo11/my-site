@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
 
 import { ApiTester } from './api-tester';
 import { provideRouter } from '@angular/router';
@@ -28,6 +29,16 @@ describe('ApiTester', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('toggles the collection explorer without shrinking the workspace', () => {
+    expect(component.explorerOpen()).toBe(true);
+    expect(component.gridClass()).toContain('280px');
+
+    component.toggleExplorer();
+
+    expect(component.explorerOpen()).toBe(false);
+    expect(component.gridClass()).not.toContain('280px');
   });
 
   it('persists Sandbox mutations through the page coordinator', async () => {

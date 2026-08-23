@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RequestPanel } from './sections/request-panel/request-panel';
 import { ResponsePanel } from './sections/response-panel/response-panel';
@@ -15,11 +15,14 @@ import { cloneCollection } from './data/collection-schema';
   providers: [ApiTesterStore],
   template: `
     <app-header [autoHide]="true" />
-    <div
-      class="grid h-[calc(100dvh-4.5rem)] min-h-0 w-full items-stretch grid-cols-[280px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)_minmax(320px,400px)]"
-    >
-      <app-collection-explorer />
-      <app-request-panel />
+    <div class="grid h-dvh min-h-0 w-full items-stretch" [class]="gridClass()">
+      @if (explorerOpen()) {
+        <app-collection-explorer />
+      }
+      <app-request-panel
+        [explorerOpen]="explorerOpen()"
+        (explorerToggle)="toggleExplorer()"
+      />
       <app-response-panel />
     </div>
   `,
@@ -27,10 +30,9 @@ import { cloneCollection } from './data/collection-schema';
     :host {
       display: flex;
       flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 100%;
+      flex: 1 0 auto;
+      min-height: 100dvh;
       width: 100%;
-      overflow: hidden;
     }
   `,
 })
@@ -39,6 +41,17 @@ export class ApiTester {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly sandboxPersistence = inject(SandboxPersistenceService);
+  readonly explorerOpen = signal(true);
+
+  readonly gridClass = computed(() =>
+    this.explorerOpen()
+      ? 'grid-cols-[280px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)_minmax(320px,400px)]'
+      : 'grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)]',
+  );
+
+  toggleExplorer(): void {
+    this.explorerOpen.update((open) => !open);
+  }
 
   constructor() {
     const sortedCollections = Object.values(COLLECTIONS)

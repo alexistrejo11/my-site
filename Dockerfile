@@ -15,25 +15,22 @@ RUN npm run build
 
 
 # =============================================================================
-# Stage 2: nginx serves static files over HTTP only
-# TLS + reverse proxy: Cloudflare on the VPS (not in this image).
+# Stage 2: Node serves static files over HTTP.
+# TLS + reverse proxy are handled by Cloudflare outside this image.
 # =============================================================================
-FROM nginx:1.27-alpine AS runtime
+FROM node:20-alpine AS runtime
 
-# Drop default site; we generate config from ALLOWED_HOSTS at start.
-RUN rm -f /etc/nginx/conf.d/default.conf
+WORKDIR /app
 
-COPY docker/nginx.conf.template /etc/nginx/nginx.conf.template
-COPY docker/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY server.mjs ./server.mjs
 
-COPY --from=build /app/dist/alexistrejo-stite/browser /usr/share/nginx/html
+COPY --from=build /app/dist/alexistrejo-stite/browser ./dist
 
-ENV ALLOWED_HOSTS=localhost,127.0.0.1
+ENV PORT=4000
 
 EXPOSE 4000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -qO- --header='Host: localhost' http://127.0.0.1:4000/ > /dev/null || exit 1
+  CMD wget -qO- http://127.0.0.1:4000/ > /dev/null || exit 1
 
-ENTRYPOINT ["/entrypoint.sh"]
+CMD ["node", "server.mjs"]

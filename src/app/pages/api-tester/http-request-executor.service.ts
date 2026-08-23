@@ -1,32 +1,124 @@
 import { Injectable } from '@angular/core';
 import { Auth, HttpBody, HttpExecutionResult, HttpRequest } from './api-tester.model';
 
+export const SANDBOX_API_ORIGIN = 'http://localhost:8787';
+export const REQUEST_TIMEOUT_MS = 30_000;
+
+export interface ExecuteOptions {
+  timeoutMs?: number;
+}
+
+interface ProxyResponse {
+  status: number;
+  statusText: string;
+  ok: boolean;
+  headers: Array<{ key: string; value: string }>;
+  body: string;
+  contentType: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class HttpRequestExecutor {
-  async execute(request: HttpRequest): Promise<HttpExecutionResult> {
+  async execute(request: HttpRequest, options?: ExecuteOptions): Promise<HttpExecutionResult> {
     const url = this.buildUrl(request);
     const headers = this.buildHeaders(request, url);
     const body = this.buildBody(request, headers);
     const startedAt = performance.now();
+    const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
 
-    const response = await fetch(url, {
-      method: request.method,
-      headers,
-      body,
-    });
-    const responseBody = await response.text();
+    const result = this.needsProxy(url)
+      ? await this.executeViaProxy(request.method, url, headers, body, timeoutMs)
+      : await this.executeDirect(request.method, url, headers, body, timeoutMs);
 
     return {
+      ...result,
       protocol: 'HTTP',
       requestUrl: url.toString(),
+      durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
+      sizeBytes: new TextEncoder().encode(result.body).byteLength,
+    };
+  }
+
+  private needsProxy(url: URL): boolean {
+    const origin = globalThis.location?.origin;
+    if (!origin || origin === 'null') {
+      return url.protocol === 'http:' || url.protocol === 'https:';
+    }
+    return url.origin !== origin;
+  }
+
+  private async executeDirect(
+    method: string,
+    url: URL,
+    headers: Headers,
+    body: BodyInit | undefined,
+    timeoutMs: number,
+  ): Promise<Omit<HttpExecutionResult, 'protocol' | 'requestUrl' | 'durationMs' | 'sizeBytes'>> {
+    const response = await fetchWithTimeout(url, { method, headers, body }, timeoutMs);
+    const responseBody = await response.text();
+    return {
       status: response.status,
       statusText: response.statusText,
       ok: response.ok,
       headers: Array.from(response.headers.entries()).map(([key, value]) => ({ key, value })),
       body: responseBody,
       contentType: response.headers.get('content-type') ?? '',
-      durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
-      sizeBytes: new TextEncoder().encode(responseBody).byteLength,
+    };
+  }
+
+  private async executeViaProxy(
+    method: string,
+    url: URL,
+    headers: Headers,
+    body: BodyInit | undefined,
+    timeoutMs: number,
+  ): Promise<Omit<HttpExecutionResult, 'protocol' | 'requestUrl' | 'durationMs' | 'sizeBytes'>> {
+    const headerMap: Record<string, string> = {};
+    headers.forEach((value, key) => {
+      headerMap[key] = value;
+    });
+
+    let response: Response;
+    try {
+      response = await fetchWithTimeout(
+        `${SANDBOX_API_ORIGIN}/_proxy`,
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            method,
+            url: url.toString(),
+            headers: headerMap,
+            body: typeof body === 'string' ? body : '',
+          }),
+        },
+        timeoutMs,
+      );
+    } catch (error) {
+      if (isTimeoutError(error, timeoutMs)) {
+        throw error;
+      }
+      throw new Error(proxyUnavailableMessage());
+    }
+
+    const payload = (await response.json().catch(() => null)) as
+      | (Partial<ProxyResponse> & { error?: string })
+      | null;
+
+    if (!response.ok) {
+      throw new Error(payload?.error || proxyUnavailableMessage());
+    }
+    if (!payload || typeof payload.status !== 'number') {
+      throw new Error('The request proxy returned an invalid response.');
+    }
+
+    return {
+      status: payload.status,
+      statusText: payload.statusText ?? '',
+      ok: payload.ok ?? (payload.status >= 200 && payload.status < 300),
+      headers: Array.isArray(payload.headers) ? payload.headers : [],
+      body: payload.body ?? '',
+      contentType: payload.contentType ?? '',
     };
   }
 
@@ -112,6 +204,42 @@ export class HttpRequestExecutor {
         break;
     }
   }
+}
+
+async function fetchWithTimeout(
+  input: RequestInfo | URL,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error(timeoutMessage(timeoutMs));
+    }
+    throw error;
+  } finally {
+    globalThis.clearTimeout(timeoutId);
+  }
+}
+
+function isTimeoutError(error: unknown, timeoutMs: number): boolean {
+  return error instanceof Error && error.message === timeoutMessage(timeoutMs);
+}
+
+function timeoutMessage(timeoutMs: number): string {
+  return `Request timed out after ${timeoutMs / 1000} seconds.`;
+}
+
+function proxyUnavailableMessage(): string {
+  return [
+    `Could not reach the request proxy at ${SANDBOX_API_ORIGIN}.`,
+    'The browser blocks cross-origin responses (CORS); Postman does not.',
+    'Start sandbox-api with: cd sandbox-api && go run ./cmd/server',
+  ].join(' ');
 }
 
 function bodyContentType(body: HttpBody): string | null {

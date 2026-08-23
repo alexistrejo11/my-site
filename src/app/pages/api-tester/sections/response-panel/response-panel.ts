@@ -1,11 +1,19 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { CodeSnippet } from '../../../../shared/code-snippet/code-snippet';
 import { ApiTesterStore } from '../../api-tester.store';
+import {
+  BODY_VIEWS,
+  type BodyView,
+  detectBodyView,
+  formatBody,
+  languageForView,
+} from './response-body-view';
 
 type ResponseSection = 'BODY' | 'HEADERS';
 
 @Component({
   selector: 'app-response-panel',
-  imports: [],
+  imports: [CodeSnippet],
   templateUrl: './response-panel.html',
   styles: `
     :host {
@@ -21,6 +29,7 @@ type ResponseSection = 'BODY' | 'HEADERS';
 })
 export class ResponsePanel {
   readonly store = inject(ApiTesterStore);
+  readonly bodyViews = BODY_VIEWS;
   readonly activeSection = signal<ResponseSection>('BODY');
   readonly execution = computed(() => this.store.activeExecution());
   readonly activeRequestType = computed(() => this.store.activeRequest()?.request.type ?? null);
@@ -37,35 +46,34 @@ export class ResponsePanel {
     return response?.protocol === 'GRAPHQL' ? response.graphQLErrors : [];
   });
 
+  readonly defaultBodyView = computed<BodyView>(() => {
+    const response = this.response();
+    if (!response) {
+      return 'RAW';
+    }
+
+    return detectBodyView(response.contentType, response.body);
+  });
+
+  readonly selectedBodyView = linkedSignal(() => this.defaultBodyView());
+
   readonly formattedBody = computed(() => {
-    const execution = this.execution();
-    if (execution.status !== 'SUCCESS') {
+    const response = this.response();
+    if (!response) {
       return '';
     }
 
-    try {
-      return JSON.stringify(JSON.parse(execution.response.body), null, 2);
-    } catch {
-      return execution.response.body;
-    }
+    return formatBody(response.body, this.selectedBodyView());
   });
 
-  readonly bodyFormat = computed(() => {
-    const execution = this.execution();
-    if (execution.status !== 'SUCCESS') {
-      return 'TEXT';
-    }
-
-    try {
-      JSON.parse(execution.response.body);
-      return 'JSON';
-    } catch {
-      return 'TEXT';
-    }
-  });
+  readonly bodyLanguage = computed(() => languageForView(this.selectedBodyView()));
 
   selectSection(section: ResponseSection): void {
     this.activeSection.set(section);
+  }
+
+  selectBodyView(view: BodyView): void {
+    this.selectedBodyView.set(view);
   }
 
   statusClass(status: number, hasGraphQLErrors = false): string {

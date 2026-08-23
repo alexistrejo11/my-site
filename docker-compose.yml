@@ -18,12 +18,8 @@ services:
     # platform: linux/amd64
     container_name: alexis-trejo-site
     ports:
-      # host:container — Cloudflare (or tunnel) should target this host port
+      # Cloudflare should target this host port.
       - '4001:4000'
-    environment:
-      # Comma-separated Host allowlist (rejects other Host headers with 444).
-      # Include every public hostname Cloudflare forwards to this container.
-      ALLOWED_HOSTS: 'localhost,127.0.0.1,alexis-trejo.com,www.alexis-trejo.com'
     restart: unless-stopped
     # Optional: only publish on a reverse-proxy network
     # networks:
