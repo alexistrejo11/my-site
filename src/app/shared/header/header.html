@@ -6,7 +6,10 @@
   (mouseleave)="onNavLeave($event)"
 >
   <div class="flex justify-between items-center px-margin-mobile md:px-gutter py-4 w-full">
-    <a href="/" class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">
+    <a
+      routerLink="/"
+      class="font-headline-md text-headline-md font-bold text-primary dark:text-primary"
+    >
       AlexisTrejo
     </a>
     <div class="hidden md:flex gap-6 items-center">
@@ -14,7 +17,6 @@
         <a
           [routerLink]="item.path"
           routerLinkActive="text-primary border-b-2 border-primary pb-1"
-          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
           class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 px-2 py-1 rounded active:scale-95 duration-150 transition-all"
         >
           {{ item.label }}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600" role="img" aria-label="Effective Java placeholder cover">
+  <rect width="400" height="600" fill="#1e1e2e"/>
+  <rect x="24" y="24" width="352" height="552" fill="#181825" stroke="#cba6f7" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="200" y="220" text-anchor="middle" fill="#cba6f7" font-family="Georgia, serif" font-size="42" font-weight="700">Effective</text>
+  <text x="200" y="275" text-anchor="middle" fill="#cad3f5" font-family="Georgia, serif" font-size="42" font-weight="700">Java</text>
+  <line x1="120" y1="320" x2="280" y2="320" stroke="#8bd5ca" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="200" y="380" text-anchor="middle" fill="#a5adcb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20">Joshua Bloch</text>
+  <text x="200" y="520" text-anchor="middle" fill="#6c7086" font-family="ui-monospace, monospace" font-size="14">SKETCH COVER</text>
+</svg>

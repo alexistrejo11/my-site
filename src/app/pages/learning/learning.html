@@ -1,0 +1,178 @@
+<div class="page-bg" aria-hidden="true"></div>
+<app-header />
+<main class="relative z-10 w-full flex flex-col">
+  <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-16 md:pt-24 pb-24">
+    <section class="flex flex-col max-w-2xl">
+      <p
+        class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4"
+      >
+        Technical learning
+      </p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+        <span class="gradient-text italic">Learning</span>
+      </h1>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-6 leading-relaxed">
+        A curated collection of the technical resources that have shaped my
+        engineering knowledge.
+      </p>
+    </section>
+
+    <div class="dashed-divider my-10"></div>
+
+    <div class="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Filter by type">
+      @for (option of filterOptions; track option.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFilter() === option.id"
+          (click)="setFilter(option.id)"
+          [class]="
+            activeFilter() === option.id
+              ? 'border-primary-container/40 bg-primary-container/10 text-primary-container'
+              : 'border-white/10 text-on-surface-variant hover:border-white/20 hover:text-on-surface'
+          "
+          class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-label-md text-label-md transition-colors"
+        >
+          {{ option.label }}
+          <span class="font-code-sm text-code-sm opacity-70">{{
+            filterCount(option.id)
+          }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      @for (resource of filteredResources(); track resource.id) {
+        <article
+          class="flex flex-col overflow-hidden rounded-xl bg-surface-container card-border glow-hover transition-all"
+        >
+          @if (resource.media; as media) {
+            <div
+              class="relative h-[128px] shrink-0 overflow-hidden border-b border-white/5 bg-surface-container-lowest"
+              [class.flex]="media.type === 'cover' || media.type === 'logo'"
+              [class.items-center]="media.type === 'cover' || media.type === 'logo'"
+              [class.justify-center]="media.type === 'cover' || media.type === 'logo'"
+            >
+              @if (media.type === 'cover') {
+                <img
+                  [src]="media.src"
+                  [alt]="media.alt"
+                  class="h-[104px] w-auto max-w-[72px] rounded-sm object-cover shadow-[0_8px_24px_rgba(0,0,0,0.45)] ring-1 ring-white/10"
+                />
+              } @else if (media.type === 'logo') {
+                <img
+                  [src]="media.src"
+                  [alt]="media.alt"
+                  class="h-12 w-12 object-contain opacity-80"
+                />
+              } @else {
+                <img
+                  [src]="media.src"
+                  [alt]="media.alt"
+                  class="absolute inset-0 h-full w-full object-cover opacity-80 saturate-75"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-surface-container/80 via-transparent to-surface/20"
+                  aria-hidden="true"
+                ></div>
+              }
+            </div>
+          }
+
+          <div class="flex flex-1 flex-col gap-4 p-6">
+            <header class="flex flex-col gap-2">
+              <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+                {{ resource.title }}
+              </h2>
+              @if (resource.author) {
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  {{ resource.author }}
+                </p>
+              }
+              <p
+                class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-[16px] text-primary-container">
+                  {{ typeIcon(resource.type) }}
+                </span>
+                {{ typeLabel(resource.type) }}
+                @if (resource.platform) {
+                  <span class="text-white/20">·</span>
+                  {{ platformLabel(resource.platform) }}
+                } @else if (resource.provider && !resource.author) {
+                  <span class="text-white/20">·</span>
+                  {{ resource.provider }}
+                }
+              </p>
+            </header>
+
+            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed flex-1">
+              {{ resource.description }}
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              @for (topic of resource.topics; track topic) {
+                <span
+                  class="px-2.5 py-1 rounded bg-surface-variant text-code-sm font-code-sm border border-white/5 text-on-surface"
+                >
+                  {{ topic }}
+                </span>
+              }
+            </div>
+
+            @if (resource.appliedIn?.length) {
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                <span class="text-on-surface-variant/80">Applied in</span>
+                <span class="text-white/20 mx-1">→</span>
+                @for (item of resource.appliedIn; track item.name; let last = $last) {
+                  @if (item.projectSlug) {
+                    <a
+                      [routerLink]="['/projects', item.projectSlug]"
+                      class="text-primary-container hover:text-primary transition-colors"
+                    >
+                      {{ item.name }}
+                    </a>
+                  } @else {
+                    <span class="text-on-surface">{{ item.name }}</span>
+                  }
+                  @if (!last) {
+                    <span class="text-on-surface-variant"> · </span>
+                  }
+                }
+              </p>
+            }
+
+            <div class="flex flex-wrap gap-3 pt-1 mt-auto">
+              @if (resource.certificateUrl) {
+                <a
+                  [href]="resource.certificateUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:text-primary transition-colors"
+                >
+                  Certificate
+                  <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                </a>
+              }
+              @if (resource.url) {
+                <a
+                  [href]="resource.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:text-primary transition-colors"
+                >
+                  {{ resource.type === 'course' ? 'Course' : 'View resource' }}
+                  <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="font-body-md text-body-md text-on-surface-variant col-span-full">
+          No resources in this filter yet.
+        </p>
+      }
+    </div>
+  </div>
+</main>

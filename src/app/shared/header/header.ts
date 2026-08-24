@@ -41,9 +41,9 @@ export class Header {
   private navHovered = false;
 
   menuItems = [
-    { label: 'Home', path: '/' },
     { label: 'Projects', path: '/projects' },
     { label: 'Skills', path: '/skills' },
+    { label: 'Learning', path: '/learning' },
     { label: 'Contact', path: '/contact' },
   ];
 

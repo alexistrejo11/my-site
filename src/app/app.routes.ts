@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Projects } from './pages/projects/projects';
 import { Skills } from './pages/skills/skills';
+import { Learning } from './pages/learning/learning';
 import { Contact } from './pages/contact/contact';
 import { ApiTester } from './pages/api-tester/api-tester';
 import { Notes } from './pages/notes/notes';
@@ -30,6 +31,10 @@ export const routes: Routes = [
   {
     path: 'skills/:id',
     component: Skills,
+  },
+  {
+    path: 'learning',
+    component: Learning,
   },
   {
     path: 'contact',
