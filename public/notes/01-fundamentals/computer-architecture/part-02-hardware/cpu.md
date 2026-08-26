@@ -18,10 +18,10 @@ Higher performance generally draws more current and produces more heat. Without 
 
 From fastest/smallest to slower/larger:
 
-| Layer                       | Role                                                                                            |
-| --------------------------- | ----------------------------------------------------------------------------------------------- |
-| Registers / L1–L3 cache     | Tiny, extremely fast storage close to execution units                                           |
-| RAM                         | Working set for running programs                                                                |
+| Layer | Role |
+|-------|------|
+| Registers / L1–L3 cache | Tiny, extremely fast storage close to execution units |
+| RAM | Working set for running programs |
 | SSD / HDD / network storage | Persistent or remote data — must be copied toward RAM before the CPU can operate on it directly |
 
 This hierarchy is why “disk-bound” workloads behave differently from “CPU-bound” ones. More detail lives in [[Memory_Storage_Filesystems_and_Paths]].

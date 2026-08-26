@@ -44,3 +44,7 @@ __screenshots__/
 Thumbs.db
 
 /sandbox-api/
+
+# Local Obsidian source vault (published notes live in public/notes/)
+/obsidan/
+/obsidian/

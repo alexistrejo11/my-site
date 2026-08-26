@@ -12,13 +12,13 @@ Household mains voltages vary by region (for example ~120 V or ~230 V). Small ba
 
 ## Basic building blocks
 
-| Component      | Role                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------- |
-| **Resistor**   | Limits current / drops voltage; often converts excess energy to heat                  |
-| **LED**        | Emits light when current flows; usually needs a **series resistor** to avoid overload |
-| **Motor**      | Converts electricity to motion (many kinds: brushed, brushless, servo, traction)      |
-| **Speaker**    | Drives a diaphragm using a varying current (an audio waveform)                        |
-| **Switch**     | Opens or closes a conductive path                                                     |
+| Component | Role |
+|-----------|------|
+| **Resistor** | Limits current / drops voltage; often converts excess energy to heat |
+| **LED** | Emits light when current flows; usually needs a **series resistor** to avoid overload |
+| **Motor** | Converts electricity to motion (many kinds: brushed, brushless, servo, traction) |
+| **Speaker** | Drives a diaphragm using a varying current (an audio waveform) |
+| **Switch** | Opens or closes a conductive path |
 | **Transistor** | An **electronically controlled** switch or amplifier — the workhorse of digital logic |
 
 **Thermistors** change resistance with temperature; they appear in sensors and protection circuits.

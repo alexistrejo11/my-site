@@ -54,12 +54,24 @@ export class NoteDocumentation {
       return;
     }
 
-    const anchor = target.closest('a.wiki-link');
+    const anchor = target.closest('a');
     if (!(anchor instanceof HTMLAnchorElement)) {
       return;
     }
 
-    const id = anchor.getAttribute(WIKI_NOTE_ID_ATTR);
+    const wikiId = anchor.getAttribute(WIKI_NOTE_ID_ATTR);
+    if (wikiId) {
+      event.preventDefault();
+      this.store.selectNote(wikiId);
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (!href?.startsWith('/notes/')) {
+      return;
+    }
+
+    const id = decodeURIComponent(href.slice('/notes/'.length));
     if (!id) {
       return;
     }

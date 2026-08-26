@@ -12,7 +12,14 @@ describe('Notes', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Notes],
-      providers: [provideRouter([]), provideHttpClient(), provideMarkdown()],
+      providers: [
+        provideRouter([
+          { path: 'notes', component: Notes },
+          { path: 'notes/:id', component: Notes },
+        ]),
+        provideHttpClient(),
+        provideMarkdown(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Notes);

@@ -1,3 +1,28 @@
 # Ingress Controllers
 
-_Ingress Controllers_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+**Ingress** defines HTTP/HTTPS routes (host, path, TLS) to **Services**. An **Ingress controller** (NGINX, Traefik, cloud LB) implements those rules—like a reverse proxy in front of your Pods.
+
+> Similar to putting **Traefik/nginx** in front of multiple `docker compose` services, but route config is Kubernetes-native YAML.
+
+> Hub: [[00_K8s_MOC]]
+
+## Ingress resource
+
+- [ ] Rules: host, path, backend Service
+- [ ] TLS secrets
+
+## Ingress controller
+
+- [ ] Must be installed separately (not built into core K8s)
+- [ ] Compare: NGINX Ingress vs Traefik vs cloud-managed
+
+## Path types and rewrites
+
+- [ ] 
+- [ ] 
+
+## Course notes
+
+- [ ] 
+- [ ] 
+

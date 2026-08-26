@@ -1,9 +1,10 @@
 import { NoteNode } from './notes.model';
 
 /**
- * Vault tree migrated from Obsidian (01–07 only; 00_System skipped).
+ * Vault tree migrated from the local Obsidian vault (01–07; 00_System skipped).
  * Display names have numeric prefixes stripped; `order` preserves sort.
- * Replace stub markdown under public/notes/ with your real vault files.
+ * Markdown lives under public/notes/. Regenerate:
+ *   python3 src/app/pages/notes/generate-vault.py
  */
 export const NOTE_VAULT: NoteNode[] = [
   {
@@ -3555,13 +3556,6 @@ export const NOTE_VAULT: NoteNode[] = [
             "contentSrc": "/notes/03-backend/06-observability-and-security/03-rate-limiting-cors.md"
           }
         ]
-      },
-      {
-        "type": "folder",
-        "id": "03-backend/07-backend-comunication-patterns",
-        "name": "Backend Comunication Patterns",
-        "order": 7,
-        "children": []
       }
     ]
   },
@@ -4657,13 +4651,6 @@ export const NOTE_VAULT: NoteNode[] = [
         "name": "Observability",
         "order": 4,
         "children": [
-          {
-            "type": "folder",
-            "id": "04-devops-cloud/04-observability/elk",
-            "name": "ELK",
-            "order": 10000,
-            "children": []
-          },
           {
             "type": "folder",
             "id": "04-devops-cloud/04-observability/grafana",

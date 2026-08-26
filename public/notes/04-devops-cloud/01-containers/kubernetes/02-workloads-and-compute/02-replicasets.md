@@ -1,3 +1,28 @@
 # ReplicaSets
 
-_ReplicaSets_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+A **ReplicaSet** ensures a specified number of **identical Pod replicas** are running. If a node dies or a Pod is deleted, the controller creates replacements—going beyond what a single Docker host restart policy provides.
+
+> Rough analogy: running **N copies** of the same `docker run` command, with a supervisor that recreates missing instances.
+
+> Hub: [[00_K8s_MOC]]
+
+## Selector labels
+
+- [ ] `matchLabels` tie ReplicaSet → Pods
+- [ ] Label design conventions (`app`, `version`, `tier`)
+
+## Scaling
+
+- [ ] `spec.replicas`
+- [ ] `kubectl scale rs/...`
+
+## Relationship to Deployments
+
+- [ ] Deployments own ReplicaSets; prefer Deployment for apps
+- [ ] See [[02_Workloads_and_Compute/03_Deployments]]
+
+## Course notes
+
+- [ ] 
+- [ ] 
+

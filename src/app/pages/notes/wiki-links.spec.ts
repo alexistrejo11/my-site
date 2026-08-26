@@ -74,6 +74,7 @@ describe('normalizeWikiKey', () => {
       '00-how-the-internet-works',
     );
     expect(normalizeWikiKey('Bit')).toBe('bit');
+    expect(normalizeWikiKey('Records_Java_14+')).toBe('records-java-14');
   });
 });
 
@@ -105,6 +106,22 @@ describe('WikiLookup', () => {
   it('picks the first stem match when names collide', () => {
     expect(lookup.resolve('CPU')?.id).toBe(
       '01-fundamentals/computer-architecture/part-02-hardware/cpu',
+    );
+  });
+
+  it('strips punctuation so Records_Java_14+ matches the published id', () => {
+    const plusVault: NoteNode[] = [
+      {
+        type: 'note',
+        id: '02-languages/java/02-oop/records-java-14',
+        name: 'Records Java 14',
+        title: 'Records Java 14',
+        order: 1,
+        contentSrc: '/notes/records.md',
+      },
+    ];
+    expect(new WikiLookup(plusVault).resolve('Records_Java_14+')?.id).toBe(
+      '02-languages/java/02-oop/records-java-14',
     );
   });
 });

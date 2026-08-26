@@ -1,3 +1,11 @@
 # MongoDB
 
-_MongoDB_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+> Popular document store for flexible schemas and horizontal scale.
+
+## Start Here
+
+| Note | Description |
+|------|-------------|
+| [[01_Mongo_Architecture]] | Embedding vs referencing, replica sets, aggregation |
+
+← [[00_Database_MOC]]

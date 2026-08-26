@@ -84,8 +84,11 @@ export function normalizeWikiKey(value: string): string {
     .trim()
     .replace(/\.md$/i, '')
     .replaceAll('\\', '/')
-    .replace(/[_\s]+/g, '-')
-    .toLowerCase();
+    .toLowerCase()
+    .split('/')
+    .map((segment) => segment.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))
+    .filter(Boolean)
+    .join('/');
 }
 
 export function createWikiLinkExtension(lookup: WikiLookup): MarkedExtension {

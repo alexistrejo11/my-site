@@ -8,10 +8,10 @@ Reliable hardware is good at distinguishing **two** stable levels — for exampl
 
 ## Common metaphors
 
-| 0           | 1                                     |
-| ----------- | ------------------------------------- |
-| Off         | On                                    |
-| False       | True                                  |
+| 0 | 1 |
+|---|---|
+| Off | On |
+| False | True |
 | Low voltage | High voltage (in many logic families) |
 
 These are **conventions**; what matters is that the system agrees on how to interpret the two levels.

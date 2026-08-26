@@ -1,3 +1,29 @@
-# Variables Constants
+# Variables and Constants
 
-_Variables Constants_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+> Variable declaration, constants (final), and scope
+
+## Variable Types
+
+```java
+// Local variable
+void method() {
+    int localVar = 10;
+}
+
+// Instance variable (field)
+class MyClass {
+    int instanceVar;
+}
+
+// Static variable
+class MyClass {
+    static int staticVar;
+}
+```
+
+## Constants
+
+```java
+final double PI = 3.14159;
+final String APP_NAME = "MyApp";
+```

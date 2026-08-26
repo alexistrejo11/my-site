@@ -1,3 +1,28 @@
 # Encapsulation
 
-_Encapsulation_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+> Data hiding with access modifiers
+
+## Access Modifiers
+
+| Modifier | Class | Package | Subclass | World |
+|----------|-------|---------|----------|-------|
+| private | ✓ | | | |
+| (default) | ✓ | ✓ | | |
+| protected | ✓ | ✓ | ✓ | |
+| public | ✓ | ✓ | ✓ | ✓ |
+
+## Getters and Setters
+
+```java
+public class Person {
+    private String name;
+    
+    public String getName() {
+        return name;
+    }
+    
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+```

@@ -1,3 +1,12 @@
-# Mongo Architecture
+# MongoDB Architecture and Schema Design
 
-_Mongo Architecture_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+> Deep dive placeholder—flexible schemas, replica sets, sharding, and aggregation for analytics.
+
+## Planned Topics
+
+- Embedding vs referencing tradeoffs
+- Compound indexes and covered queries
+- Aggregation pipeline stages
+- Replica set elections and read preferences
+
+← Hub: [[MongoDB]] · Roadmap: [[00_Database_MOC]]

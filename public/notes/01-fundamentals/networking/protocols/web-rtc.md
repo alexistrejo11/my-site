@@ -1,3 +1,78 @@
-# WEB RTC
+# WebRTC
 
-_WEB RTC_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+> Browser real-time communication — peer connections, ICE/STUN/TURN, media over UDP, and data channels.
+
+**WebRTC** (Web Real-Time Communication) enables **peer-to-peer** audio, video, and arbitrary **data channels** in browsers and native apps. It prioritizes **low latency** over [[TCP]] reliability, so media typically flows over **[[UDP]]** (SRTP) with congestion control tailored for real-time traffic.
+
+---
+
+## Why not TCP for video?
+
+[[TCP]] retransmits lost packets → **jitter buffers** grow → call quality freezes. Live video often **drops** a frame instead of waiting. WebRTC uses UDP-based transports with **NACK**, **FEC**, and adaptive bitrate.
+
+---
+
+## Architecture (simplified)
+
+```mermaid
+sequenceDiagram
+    participant A as Browser A
+    participant S as Signaling server
+    participant B as Browser B
+    A->>S: SDP offer (via WebSocket/HTTP)
+    S->>B: Forward offer
+    B->>S: SDP answer
+    S->>A: Forward answer
+    A->>B: Media (UDP, after ICE)
+```
+
+**Signaling** (offer/answer, ICE candidates) is **not** standardized — you implement it (WebSocket, [[HTTP]], etc.). **Media** goes **direct** when possible.
+
+---
+
+## Key protocols
+
+| Piece | Role |
+| ----- | ---- |
+| **ICE** | Finds best path between peers (host, srflx, relay candidates) |
+| **STUN** | Discovers public IP:port through [[NAT]] |
+| **TURN** | Relays media when direct P2P fails (costs bandwidth) |
+| **DTLS** | Key exchange for media (like [[TLS]] for UDP) |
+| **SRTP** | Encrypted audio/video payloads |
+| **SCTP / DataChannel** | Ordered/unordered app data over DTLS |
+
+---
+
+## NAT and firewalls
+
+Most users sit behind **NAT**. Without STUN/TURN:
+
+- Peers may not find a **routable** path
+- Symmetric NAT is especially painful
+
+Production WebRTC **always** plans for TURN servers.
+
+---
+
+## Security
+
+- Browsers require **HTTPS** (or localhost) before `getUserMedia` camera/mic access
+- DTLS-SRTP encrypts media; verify **identity** via signaling layer
+
+---
+
+## Common use cases
+
+- Video conferencing (Meet, Zoom web, Discord)
+- Live streaming with sub-second latency (vs HLS over [[HTTP]])
+- Multiplayer game state via **DataChannel**
+- File transfer P2P (with app logic)
+
+---
+
+## Related notes
+
+- [[UDP]] — primary transport for media
+- [[NAT]] — why STUN/TURN exist
+- [[TLS]] — conceptual parallel (DTLS)
+- [[DNS]] — resolving TURN/STUN hostnames

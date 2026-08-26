@@ -1,3 +1,50 @@
 # Namespaces and Projects
 
-_Namespaces and Projects_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+## Namespaces
+
+Organize types and avoid name collisions:
+
+```csharp
+namespace MyApp.Users;
+
+public class UserService { }
+```
+
+File-scoped namespace (C# 10+):
+
+```csharp
+namespace MyApp.Users;
+
+public class UserDto { }
+```
+
+## Usings
+
+```csharp
+using System.Collections.Generic;
+using MyApp.Users;
+
+// or global usings in GlobalUsings.cs
+```
+
+## Solution layout (typical API)
+
+```
+MySolution/
+├── MyApi/              # Web API entry
+├── MyApi.Application/  # Use cases
+├── MyApi.Domain/       # Entities, interfaces
+└── MyApi.Infrastructure/ # DB, external services
+```
+
+Start simple (single project) until complexity warrants layers.
+
+## Access modifiers
+
+| Modifier | Scope |
+|----------|-------|
+| `public` | Anywhere |
+| `internal` | Same assembly |
+| `private` | Same class |
+
+← [[00_CSharp_MOC]]

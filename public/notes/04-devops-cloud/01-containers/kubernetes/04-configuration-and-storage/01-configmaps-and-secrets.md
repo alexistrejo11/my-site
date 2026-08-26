@@ -1,3 +1,28 @@
 # ConfigMaps and Secrets
 
-_ConfigMaps and Secrets_ — stub note. Replace this file with your Obsidian markdown when you migrate the vault.
+Bake **code** into the image; inject **config** at runtime. **ConfigMaps** hold non-sensitive settings; **Secrets** hold sensitive data (base64 in etcd—encrypt at rest in production).
+
+> Replaces `-e` / `--env-file` and bind-mounting config files with `docker run`. Same image, different ConfigMap per environment (dev/staging/prod).
+
+> Hub: [[00_K8s_MOC]]
+
+## ConfigMap
+
+- [ ] Key-value or file bundles
+- [ ] Mount as env vars or volumes
+
+## Secret
+
+- [ ] Types: `Opaque`, `kubernetes.io/tls`, docker-registry, …
+- [ ] RBAC and encryption at rest
+
+## Injection patterns
+
+- [ ] `envFrom`, `valueFrom`
+- [ ] Hot reload limitations
+
+## Course notes
+
+- [ ] 
+- [ ] 
+
