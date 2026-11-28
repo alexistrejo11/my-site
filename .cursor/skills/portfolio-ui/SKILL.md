@@ -1,13 +1,13 @@
 ---
 name: portfolio-ui
 description: >-
-  UI/UX system for Alexis Trejo's portfolio (Angular src/app/). Dark Catppuccin
-  Macchiato theme with Yaak-style atmosphere (soft glows, noise, glass chrome)
-  and Postman-style workspace layouts (3-pane explorer / content / metadata).
-  Use when building or editing pages, components, layouts, Tailwind classes,
-  styles.css tokens, sidebars, tabs, code blocks, chips, CTAs, or any visual
-  work in src/app/. Reference existing components as the source of truth for
-  intent. The legacy Next.js app in next/ is deprecated — do not add new UI there.
+  UI/UX system for Alexis Trejo's portfolio. The previous Angular app lives in
+  deprecated/ (see deprecated/src/app/). Dark Catppuccin Macchiato theme with
+  Yaak-style atmosphere (soft glows, noise, glass chrome) and Postman-style
+  workspace layouts (3-pane explorer / content / metadata). Use when building
+  or editing portfolio UI, or when migrating patterns from deprecated/. Reference
+  deprecated components as the source of truth for visual intent. Do not add
+  new production UI inside deprecated/.
 ---
 
 # Portfolio UI (Yaak × Postman)
@@ -19,21 +19,24 @@ description: >-
 
 Brand: **AlexisTrejo**. Developer portfolio that feels like a product you open to work, not a brochure.
 
-## Stack
+## Stack (legacy reference — `deprecated/`)
+
+The live app is being recreated at the repo root. Treat paths below as the
+archived Angular source under `deprecated/`:
 
 - **Angular 21** standalone components (`@Component`, `templateUrl`, `styleUrl`)
-- **Tailwind CSS v4** via `@import 'tailwindcss'` in `src/styles.css`
-- **Routing** in `src/app/app.routes.ts`
+- **Tailwind CSS v4** via `@import 'tailwindcss'` in `deprecated/src/styles.css`
+- **Routing** in `deprecated/src/app/app.routes.ts`
 - **Templates** use built-in control flow (`@if`, `@for`, `@switch`) — not JSX
 
 ## Before you write UI
 
-1. Read tokens from `src/styles.css` (`@theme`) — do not invent new palette names.
+1. Read tokens from `deprecated/src/styles.css` (`@theme`) — do not invent new palette names.
 2. Mirror patterns in existing components:
-   - Workspace: `src/app/pages/projects/` (explorer, documentation, metadata)
-   - Marketing: `src/app/pages/home/` (hero + expertise grid)
-   - Contact: `src/app/pages/contact/`
-   - Chrome: `src/app/shared/header/`, `src/app/shared/footer/`, shell in `src/app/app.ts`
+   - Workspace: `deprecated/src/app/pages/projects/` (explorer, documentation, metadata)
+   - Marketing: `deprecated/src/app/pages/home/` (hero + expertise grid)
+   - Contact: `deprecated/src/app/pages/contact/`
+   - Chrome: `deprecated/src/app/shared/header/`, `deprecated/src/app/shared/footer/`, shell in `deprecated/src/app/app.ts`
 3. For deeper recipes, read sibling files in this skill:
    - [tokens.md](tokens.md) — colors, type, radius, utilities
    - [layouts.md](layouts.md) — page shells & breakpoints
@@ -41,7 +44,7 @@ Brand: **AlexisTrejo**. Developer portfolio that feels like a product you open t
 
 ## Hard rules
 
-- **Dark only.** Root is `class="dark"` on `<html>` in `src/index.html`. Background `#11111b` / `bg-surface`.
+- **Dark only.** Root is `class="dark"` on `<html>` in `deprecated/src/index.html`. Background `#11111b` / `bg-surface`.
 - **Use design tokens**, not raw hex in components (except matching an existing utility like `gradient-text` / `page-bg`).
 - **No card-heavy dashboards.** Cards exist for interactive clusters (expertise tiles, related-project links, code panels) — not for every block.
 - **No cream/serif “warm editorial” look.** No Inter/Roboto/Arial defaults. Fonts are Hanken Grotesk, Geist, JetBrains Mono (loaded in `index.html`).
@@ -75,7 +78,7 @@ Brand: **AlexisTrejo**. Developer portfolio that feels like a product you open t
 
 ### A. Workspace (Postman shell)
 
-Used by `/projects` (implemented), `/skills` (stub — migrate from `next/app/skills/` when building):
+Used by `/projects` (implemented), `/skills` (stub — migrate from `deprecated/src/app/skills/` when building):
 
 ```
 [ Header — auto-hide on /projects ]
@@ -86,16 +89,16 @@ Used by `/projects` (implemented), `/skills` (stub — migrate from `next/app/sk
 - Left: `app-project-explorer` → filter + folder tree
 - Center: `app-project-documentation` → title, actions, section content
 - Right: `app-project-metadata` — hide below `lg` when metadata closed
-- Reference: `src/app/pages/projects/projects.html`
+- Reference: `deprecated/src/app/pages/projects/projects.html`
 
 ### B. Marketing / profile
 
 Used by `/`, `/contact`:
 
 - Centered column `max-w-container-max` or `max-w-4xl`
-- Hero: status pill → big name → one sentence → CTA pair (data from `src/app/shared/profile.ts`)
+- Hero: status pill → big name → one sentence → CTA pair (data from `deprecated/src/app/shared/profile.ts`)
 - Expertise grid + tools; contact uses compact intro + links grid + Off Duty
-- Reference: `src/app/pages/home/home.html`, `hero/hero.html`, `home/skills/skills.html`, `contact/contact.html`
+- Reference: `deprecated/src/app/pages/home/home.html`, `hero/hero.html`, `home/skills/skills.html`, `contact/contact.html`
 
 ## When extending the UI
 
@@ -114,4 +117,4 @@ Used by `/`, `/contact`:
 - Inset hero media cards / floating badge stacks on the home hero.
 - Dense stat strips or dashboard widgets in the first viewport of marketing pages.
 - Defining one-off colors that duplicate `@theme` tokens.
-- Adding UI to `next/` — that directory is the deprecated migration source only.
+- Adding UI to `deprecated/` — that directory is the deprecated migration source only.
